@@ -126,3 +126,14 @@ for (const scheme of SCHEMES) {
     await expect(page).toHaveScreenshot(`${scheme.slug}-desk-title-news.png`, { animations: "disabled" });
   });
 }
+
+test("the title screen on the pocket desk with a news line, upright and sideways", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone", "the pocket desk is a phone's");
+  await openDeskTitle(page, SCHEMES[0], "?news&phone&pocket");
+  await expect(page.locator("body")).toHaveClass(/desk-title-pocket/);
+  await expect(page.getByRole("button", { name: "Another Game" })).toBeVisible();
+  await expect(page).toHaveScreenshot("desk-title-pocket-news.png", { animations: "disabled" });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole("button", { name: "Another Game" })).toBeVisible();
+  await expect(page).toHaveScreenshot("desk-title-pocket-news-sideways.png", { animations: "disabled" });
+});

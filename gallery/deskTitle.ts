@@ -5,7 +5,8 @@
  * with the taskbar below. With `?phone` in the address, the title screen
  * wears `splash--mobile`, as the game's does when it first came up on a
  * phone-sized screen and the window has since grown to a computer's. With
- * `?news`, a news line sits under the buttons.
+ * `?news`, a news line sits under the buttons. With `?pocket`, the title
+ * screen sits on the pocket desk, as on a phone.
  */
 import { html, render } from "lit-html";
 import { DeskTitle } from "../lib/ui/desk/deskTitle.js";
@@ -32,5 +33,5 @@ export function mountDeskTitle(): void {
     title: "Verticopolis",
     icon: ICON,
     taskbar: { items: [], now: () => CLOCK, task: () => {}, start: () => {} },
-  }).show();
+  }).show(query.has("pocket"));
 }
