@@ -375,7 +375,7 @@ bundle to one copy of each.
   (`wordmarkTemplate`), and `titleScreenTemplate(view)` with the buttons, the
   small print and the optional mute, install and sponsor corners the caller
   hands in. A page renders it into its own `#splash` container. It imports
-  `styles/game/splash.css`.
+  `styles/game/splash.css` and `styles/game/splash-corners.css`.
 - `windows/alertCard` is the alert card (`new AlertCard(doc, id, view)`): a
   modal dialog that holds the page until one of its buttons is pressed, such
   as a crash card, or a wait card with no buttons that its caller closes.
@@ -430,7 +430,7 @@ in this order at the top of every stylesheet:
   `vc.components.menu-bar`, declared in a second statement), so a second copy
   of a sheet cannot change their order.
 - `vc.windows`: the game sheets a window module imports itself
-  (`game/file-dialog.css`, `game/splash.css`, `game/screen-saver.css`,
+  (`game/file-dialog.css`, `game/splash.css` with `game/splash-corners.css`, `game/screen-saver.css`,
   `game/appearance.css`, `game/scenario-list.css`, `game/elevator-schedule.css`), each in a layer of its own in that order
   (`vc.windows.file-dialog` through `vc.windows.elevator-schedule`, declared in a
   third statement). A bundler can put the copy a module imports after the

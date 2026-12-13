@@ -5,7 +5,7 @@
  * in the corners. The caller hands in everything a game says or does here:
  * the premise, the buttons, an optional news line, the small print, and the
  * optional mute, install and sponsor corners. The caller renders the template into its own `#splash`
- * container, which `styles/game/splash.css` styles.
+ * container, which `styles/game/splash.css` and `splash-corners.css` style.
  *
  * The wordmark and tagline are SVG `<text>` with `textLength`, so they fit
  * any screen with no web font. The sky, sun and skyline are decorative
@@ -18,6 +18,7 @@
  */
 import { html, nothing, svg, type TemplateResult } from "lit-html";
 import "../../styles/game/splash.css";
+import "../../styles/game/splash-corners.css";
 import { iconTemplate, type IconName } from "../icons";
 import {
   SKYLINE_BUILDINGS,
