@@ -1,6 +1,6 @@
 {
   "name": "@verticopolis/components",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "description": "Verticopolis's renderer, Excalibur scene, Win95 windows and menus, and audio, with the game's CC BY art. They read a render model each game fills from its simulation.",
   "license": "MIT",
   "type": "module",

@@ -21,6 +21,13 @@ release; it refuses a version with no section (README, "Releasing").
 Entries up to 0.2.2 were written afterward from the history of the pull
 requests that made each version.
 
+## 3.7.0 (2026-12-13)
+
+- **minor**: `windows/titleScreen/titleScreen`: `TitleScreenView.news` draws an optional
+  news line between the buttons and the small print, a sentence with one link
+  in it that the game answers (`TitleNews`). On the desk the window grows by
+  one row for it.
+
 ## 3.6.0 (2026-12-08)
 
 - **minor**: `render/sceneryLook`'s `SceneryLook` takes an optional `crane(ctx, t, lit)`
