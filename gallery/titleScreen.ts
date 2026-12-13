@@ -8,11 +8,17 @@ import { ref } from "lit-html/directives/ref.js";
 import { titleScreenTemplate, type TitleScreenView } from "../lib/ui/titleScreen/titleScreen.js";
 
 /** The sample title screen: its buttons and corners only call `say` with
- *  what was pressed, and the mute corner calls `toggleMute`. The desk title
- *  screen frame (deskTitle.ts) shows it too. */
-export function sampleTitleView(say: (what: string) => void, muted = false, toggleMute = () => {}): TitleScreenView {
+ *  what was pressed, and the mute corner calls `toggleMute`. With `news`, a
+ *  news line sits under the buttons. The desk title screen frame
+ *  (deskTitle.ts) shows it too. */
+export function sampleTitleView(
+  say: (what: string) => void,
+  muted = false,
+  toggleMute = () => {},
+  news = false,
+): TitleScreenView {
   const press = (what: string) => () => say(`${what} pressed.`);
-  return {
+  const view: TitleScreenView = {
     premise: "Build a tower, one floor at a time, and keep its people happy.",
     actions: [
       { id: "continue", label: "Continue", icon: "play", look: "primary", onPress: press("Continue") },
@@ -44,10 +50,21 @@ export function sampleTitleView(say: (what: string) => void, muted = false, togg
       },
     },
   };
+  if (!news) return view;
+  return {
+    ...view,
+    news: {
+      before: "New from us: ",
+      link: "Another Game",
+      after: ", a sample line about it.",
+      onOpen: press("Another Game"),
+    },
+  };
 }
 
-/** The title screen in a 16:10 frame, and a line that says what was pressed. */
-export function titleScreenDemo(): TemplateResult {
+/** The title screen in a 16:10 frame, and a line that says what was pressed.
+ *  With `news`, a news line sits under the buttons. */
+export function titleScreenDemo(news = false): TemplateResult {
   let root: HTMLElement | null = null;
   let said = "Press a button.";
   let muted = false;
@@ -59,7 +76,7 @@ export function titleScreenDemo(): TemplateResult {
     muted = !muted;
     say(muted ? "Muted." : "Sound on.");
   };
-  const view = (): TitleScreenView => sampleTitleView(say, muted, toggleMute);
+  const view = (): TitleScreenView => sampleTitleView(say, muted, toggleMute, news);
   function draw(): void {
     if (!root) return;
     render(

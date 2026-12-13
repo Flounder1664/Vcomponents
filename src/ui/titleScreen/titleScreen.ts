@@ -3,9 +3,9 @@
  * setting sun under an indigo to coral dusk sky, the VERTICO/POLIS wordmark
  * and its tagline, a premise line, a column of buttons, and the small print
  * in the corners. The caller hands in everything a game says or does here:
- * the premise, the buttons, the small print, and the optional mute, install
- * and sponsor corners. The caller renders the template into its own `#splash`
- * container, which `styles/game/splash.css` styles.
+ * the premise, the buttons, an optional news line, the small print, and the
+ * optional mute, install and sponsor corners. The caller renders the template into its own `#splash`
+ * container, which `styles/game/splash.css` and `splash-corners.css` style.
  *
  * The wordmark and tagline are SVG `<text>` with `textLength`, so they fit
  * any screen with no web font. The sky, sun and skyline are decorative
@@ -18,6 +18,7 @@
  */
 import { html, nothing, svg, type TemplateResult } from "lit-html";
 import "../../styles/game/splash.css";
+import "../../styles/game/splash-corners.css";
 import { iconTemplate, type IconName } from "../icons";
 import {
   SKYLINE_BUILDINGS,
@@ -70,11 +71,26 @@ export interface TitleSponsor {
   readonly onOpen?: (e: MouseEvent) => void;
 }
 
+/** A line of news above the small print, with one link in it that the game
+ *  answers itself (it may open a window that says more). The line reads
+ *  `before`, the link, then `after`. */
+export interface TitleNews {
+  /** The words before the link: "New from us: ". */
+  readonly before: string;
+  /** The link's words. */
+  readonly link: string;
+  /** The words after the link. */
+  readonly after: string;
+  onOpen(): void;
+}
+
 export interface TitleScreenView {
   /** The line under the tagline. */
   readonly premise?: string;
   /** The buttons, top to bottom (also their Tab order). */
   readonly actions: readonly TitleAction[];
+  /** The news line, between the buttons and the small print. */
+  readonly news?: TitleNews;
   /** The small print along the bottom. */
   readonly attribution?: string;
   /** The version line in the bottom-right corner. */
@@ -119,8 +135,14 @@ function middleClick(e: MouseEvent, sponsor: TitleSponsor): void {
   if (e.button === 1) sponsor.onOpen?.(e);
 }
 
+/** The news line. Its link is a button dressed as a link, since the game
+ *  answers it on this page rather than leaving for another. */
+function newsLine(n: TitleNews): TemplateResult {
+  return html`<p class="splash-news">${n.before}<button type="button" class="splash-news-link" data-splash="news" @click=${() => n.onOpen()}>${n.link}</button>${n.after}</p>`;
+}
+
 /** The whole title screen. The corners come last, so the reading and Tab
- *  order runs title, premise, buttons, then the corners. */
+ *  order runs title, premise, buttons, the news line, then the corners. */
 export function titleScreenTemplate(v: TitleScreenView): TemplateResult {
   const { mute, install, sponsor } = v;
   return html`${titleSceneTemplate()}
@@ -129,6 +151,7 @@ export function titleScreenTemplate(v: TitleScreenView): TemplateResult {
       ${v.premise ? html`<p class="splash-premise">${v.premise}</p>` : nothing}
     </div>
     <div class="splash-actions">${v.actions.map(actionButton)}</div>
+    ${v.news ? newsLine(v.news) : nothing}
     ${v.attribution ? html`<p class="splash-attrib">${v.attribution}</p>` : nothing}
     ${v.version ? html`<p class="splash-version">${v.version}</p>` : nothing}
     ${v.badge ? html`<p class="splash-founder">${v.badge}</p>` : nothing}

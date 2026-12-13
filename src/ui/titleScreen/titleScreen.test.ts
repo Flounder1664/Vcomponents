@@ -52,8 +52,33 @@ describe("the title screen", () => {
       ".splash-mute",
       ".splash-install",
       ".splash-sponsor",
+      ".splash-news",
     ])
       expect(root.querySelector(sel), sel).toBeNull();
+  });
+
+  it("draws the news line between the buttons and the small print, its link running only its own action", () => {
+    const open = vi.fn();
+    const go = vi.fn();
+    const root = draw({
+      actions: [{ id: "new", label: "New Tower", onPress: go }],
+      news: { before: "New from us: ", link: "Another Game", after: ", a sample line.", onOpen: open },
+      attribution: "Small print.",
+    });
+    const news = root.querySelector<HTMLElement>(".splash-news")!;
+    expect(news.textContent).toBe("New from us: Another Game, a sample line.");
+    expect(news.previousElementSibling!.className).toBe("splash-actions");
+    expect(news.nextElementSibling!.className).toBe("splash-attrib");
+    const link = news.querySelector<HTMLButtonElement>("button")!;
+    expect([link.type, link.className, link.dataset.splash, link.textContent]).toEqual([
+      "button",
+      "splash-news-link",
+      "news",
+      "Another Game",
+    ]);
+    link.click();
+    expect(open).toHaveBeenCalledOnce();
+    expect(go).not.toHaveBeenCalled();
   });
 
   it("draws the corners it is given, the mute as a toggle with a steady name", () => {

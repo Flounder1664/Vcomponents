@@ -26,7 +26,7 @@ for (const scheme of SCHEMES) {
 
 test("the buttons and the mute corner answer a press", async ({ page }) => {
   await openPage(page, PAGE);
-  const said = page.locator(".g-title-said");
+  const said = page.locator('[data-demo="title-screen"] .g-title-said');
   await frame(page).getByRole("button", { name: "New Tower" }).click();
   await expect(said).toHaveText("New Tower pressed.");
 
@@ -92,4 +92,48 @@ test("a title screen that came up on a phone keeps its tall buttons on the desk"
   await openDeskTitle(page, SCHEMES[0], "?phone");
   await expect(page.locator("#splash")).toHaveClass(/splash--mobile/);
   await expect(page).toHaveScreenshot("desk-title-from-phone.png", { animations: "disabled" });
+});
+
+/** The title screen with a news line under the buttons, its own cell at the
+ *  end of the page. */
+function newsFrame(page: Page) {
+  return page.locator('[data-demo="title-screen-news"] .g-title');
+}
+
+for (const scheme of SCHEMES) {
+  test(`the title screen with a news line, ${scheme.label} scheme`, async ({ page }) => {
+    await openPage(page, PAGE);
+    await pickScheme(page, scheme);
+    await expect(newsFrame(page).getByRole("button", { name: "Another Game" })).toBeVisible();
+    await expect(newsFrame(page)).toHaveScreenshot(`${scheme.slug}-title-screen-news.png`, { animations: "disabled" });
+  });
+}
+
+test("the news line's link answers a press and shows its focus ring", async ({ page }) => {
+  await openPage(page, PAGE);
+  const link = newsFrame(page).getByRole("button", { name: "Another Game" });
+  await link.click();
+  await expect(page.locator('[data-demo="title-screen-news"] .g-title-said')).toHaveText("Another Game pressed.");
+  await keyboardFocus(page, link);
+  await expect(newsFrame(page)).toHaveScreenshot("title-screen-focus-news.png", { animations: "disabled" });
+});
+
+for (const scheme of SCHEMES) {
+  test(`the title screen on the desk with a news line, ${scheme.label} scheme`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "the desk title screen is a computer's");
+    await openDeskTitle(page, scheme, "?news");
+    await expect(page.getByRole("button", { name: "Another Game" })).toBeVisible();
+    await expect(page).toHaveScreenshot(`${scheme.slug}-desk-title-news.png`, { animations: "disabled" });
+  });
+}
+
+test("the title screen on the pocket desk with a news line, upright and sideways", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone", "the pocket desk is a phone's");
+  await openDeskTitle(page, SCHEMES[0], "?news&phone&pocket");
+  await expect(page.locator("body")).toHaveClass(/desk-title-pocket/);
+  await expect(page.getByRole("button", { name: "Another Game" })).toBeVisible();
+  await expect(page).toHaveScreenshot("desk-title-pocket-news.png", { animations: "disabled" });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole("button", { name: "Another Game" })).toBeVisible();
+  await expect(page).toHaveScreenshot("desk-title-pocket-news-sideways.png", { animations: "disabled" });
 });

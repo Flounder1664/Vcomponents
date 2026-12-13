@@ -1,5 +1,6 @@
 /* The title screen, the boot cover and their buttons.
-   Part of the game's stylesheet: src/styles.css imports the parts in order. */
+   Part of the game's stylesheet: src/styles.css imports the parts in order.
+   The corner controls (mute, install, Sponsor) are in splash-corners.css. */
 
 /* The title-screen colors (--splash-*) live in styles/retro-tokens.css, which
    the docs site's landing page reads too. The JS splash and the static boot
@@ -228,6 +229,7 @@
   .splash-brand,
   .splash-actions,
   .splash-premise,
+  .splash-news,
   .splash-attrib {
     position: relative;
     z-index: 3;
@@ -284,93 +286,6 @@
     flex-wrap: wrap;
     margin-top: 22px;
   }
-  /* Splash mute: the meeting-saver corner toggle (SPEC-splash-mute CAP-1). Box-art
-   styled like the splash's own controls (the splash stays un-unified per the
-   design system), pinned to the top-right so it never competes with the action
-   stack, and sized past the 44px comfortable-target floor because the player
-   reaching for it is doing so urgently. Sighted users read state from the glyph;
-   AT reads it from aria-pressed (the accessible name stays fixed). */
-  .splash-mute {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    min-width: 48px;
-    min-height: 48px;
-    font-size: 22px;
-    line-height: 1;
-    color: var(--splash-cream);
-    background: rgba(13, 13, 16, 0.35);
-    border: 2px solid rgba(230, 220, 192, 0.55);
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .splash-mute:hover {
-    background: rgba(13, 13, 16, 0.55);
-  }
-
-  /* The persistent splash install button (SPEC-pwa-install CAP-5): the quiet
-   front door for getting Verticopolis onto the device. A labeled pill (download
-   glyph + "Install"), NOT a bare glyph: alone on the wide splash a lone icon read
-   as nothing. It shares the splash's un-unified box-art chrome with the mute and
-   is pinned just to its left, so the two utilities read as one small cluster in
-   the top-right without competing with the action stack. The 48px min-height
-   keeps a comfortable touch target; width follows the label. Shown only in a
-   not-standalone browser session, so a player already inside the installed app never sees it. */
-  .splash-install {
-    position: absolute;
-    top: 14px;
-    right: 72px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 44px;
-    min-height: 48px;
-    padding: 0 14px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    color: var(--splash-cream);
-    background: rgba(13, 13, 16, 0.35);
-    border: 2px solid rgba(230, 220, 192, 0.55);
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .splash-install:hover {
-    background: rgba(13, 13, 16, 0.55);
-  }
-
-  /* The Sponsor link (owner, 2026-11-13): a quiet tip jar in the top-left corner,
-   mirroring the install pill's box-art chrome so the corners read as one family.
-   It is a plain link that opens GitHub Sponsors in a new tab and does nothing
-   in the game. The heart takes the amber accent; the label stays cream. */
-  .splash-sponsor {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 48px;
-    padding: 0 14px;
-    box-sizing: border-box;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    text-decoration: none;
-    background: rgba(13, 13, 16, 0.35);
-    border: 2px solid rgba(230, 220, 192, 0.55);
-    border-radius: 8px;
-  }
-  .splash-sponsor .vc-icon {
-    color: var(--splash-amber);
-  }
-  .splash-sponsor:hover {
-    background: rgba(13, 13, 16, 0.55);
-  }
-
   .splash-btn {
     font-family: var(--r-font);
     font-size: 15px;
@@ -400,6 +315,33 @@
     text-decoration: underline;
     /* Reads even when it overlaps the bright sun (mobile stacks push it down). */
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+  /* The news line between the buttons and the small print: a sentence with
+     one link in it, which the game answers on this page. */
+  /* It may cross the skyline or the sun, so it sits on a dark plate. */
+  .splash-news {
+    max-width: 60ch;
+    margin: 18px auto 0;
+    padding: 4px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--splash-cream);
+    background: rgba(13, 13, 16, 0.6);
+    border-radius: 6px;
+  }
+  .splash-news-link {
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--splash-amber);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .splash-news + .splash-attrib {
+    margin-top: 8px;
   }
   .splash-attrib {
     max-width: 60ch;
@@ -477,6 +419,7 @@
   .splash-mute:focus-visible,
   .splash-install:focus-visible,
   .splash-sponsor:focus-visible,
+  .splash-news-link:focus-visible,
   .splash-btn:focus-visible {
     outline: 2px solid var(--splash-amber);
     outline-offset: 2px;

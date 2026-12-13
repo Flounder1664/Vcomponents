@@ -199,6 +199,7 @@ export const DEMOS = {
     return sceneGrid(elevatorScenes(facts), facts);
   }),
   rooms: shows(() => roomGrid(roomCells(towerFacts().cat.facilities))),
+  "title-screen-news": shows(() => titleScreenDemo(true)),
 } satisfies Record<string, Demo>;
 
 export type DemoName = keyof typeof DEMOS;

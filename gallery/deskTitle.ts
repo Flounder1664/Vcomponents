@@ -4,7 +4,9 @@
  * whole stylesheet: the sample title screen (titleScreen.ts) in its window,
  * with the taskbar below. With `?phone` in the address, the title screen
  * wears `splash--mobile`, as the game's does when it first came up on a
- * phone-sized screen and the window has since grown to a computer's.
+ * phone-sized screen and the window has since grown to a computer's. With
+ * `?news`, a news line sits under the buttons. With `?pocket`, the title
+ * screen sits on the pocket desk, as on a phone.
  */
 import { html, render } from "lit-html";
 import { DeskTitle } from "../lib/ui/desk/deskTitle.js";
@@ -19,10 +21,11 @@ export function mountDeskTitle(): void {
   const doc = document;
   const app = doc.getElementById("app")!;
   const host = doc.getElementById("desk-title")!;
-  const phone = new URLSearchParams(location.search).has("phone");
+  const query = new URLSearchParams(location.search);
+  const phone = query.has("phone");
   const say = (what: string) => (app.dataset.said = what);
   render(
-    html`<div id="splash" class=${phone ? "splash--mobile" : ""}>${titleScreenTemplate(sampleTitleView(say))}</div>`,
+    html`<div id="splash" class=${phone ? "splash--mobile" : ""}>${titleScreenTemplate(sampleTitleView(say, false, () => {}, query.has("news")))}</div>`,
     app,
   );
   new DeskTitle({
@@ -30,5 +33,5 @@ export function mountDeskTitle(): void {
     title: "Verticopolis",
     icon: ICON,
     taskbar: { items: [], now: () => CLOCK, task: () => {}, start: () => {} },
-  }).show();
+  }).show(query.has("pocket"));
 }

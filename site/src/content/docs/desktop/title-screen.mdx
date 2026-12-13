@@ -6,12 +6,13 @@ description: The game's title screen, with its dusk skyline, wordmark, buttons a
 import Demo from "../../../components/Demo.astro";
 import Frame from "../../../components/Frame.astro";
 
-The title screen is the first thing a player sees: a dusk sky over an art-deco skyline, the VERTICO/POLIS wordmark and its tagline, a line about the game, a column of buttons, and the small print in the corners. It comes from `windows/titleScreen/titleScreen` and its stylesheet, `styles/game/splash.css`.
+The title screen is the first thing a player sees: a dusk sky over an art-deco skyline, the VERTICO/POLIS wordmark and its tagline, a line about the game, a column of buttons, and the small print in the corners. It comes from `windows/titleScreen/titleScreen` and its stylesheets, `styles/game/splash.css` and `styles/game/splash-corners.css` (the corners).
 
 - The game hands in everything the screen says and does: the premise line, the buttons top to bottom (each with an icon and a look, "primary" for the amber plate or "ghost" for the quiet one), the small print, the version and a badge.
 - The mute, install and sponsor corners are optional. The mute button keeps its name and carries its state in `aria-pressed`.
+- A game may add a news line between the buttons and the small print (`news`): a sentence with one link in it. The link is a button dressed as a link, because the game answers it on the page (it may open a window that says more). On the desk the window grows by one row to make room for it.
 - The wordmark and tagline are drawn as fitted SVG text, so they fit any screen with no web font. The sky, sun and skyline are decoration and are hidden from screen readers.
-- The Tab order runs the buttons first and the corners last.
+- The Tab order runs the buttons first, then the news line's link, and the corners last.
 
 In the game the screen fills the window. Here it sits in a frame, and each button and corner only says it was pressed.
 
@@ -20,3 +21,7 @@ In the game the screen fills the window. Here it sits in a frame, and each butto
 On a computer the game puts the title screen on [the desk](../desk/): the poster in a Verticopolis window, its buttons in a gray bar below, and the taskbar along the bottom. That comes from `windows/desk/deskTitle` and `styles/game/desk-title.css`. Here the frame is a screen over the game's whole stylesheet.
 
 <Frame page="desk-title" title="The title screen on the desk" />
+
+With a news line under the buttons:
+
+<Demo name="title-screen-news" />
