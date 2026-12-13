@@ -176,7 +176,6 @@ export const DEMOS = {
   "elevator-schedule": shows(elevatorScheduleDemo),
   "scenario-list": shows(scenarioListDemo),
   "title-screen": shows(titleScreenDemo),
-  "title-screen-news": shows(() => titleScreenDemo(true)),
   fireworks: shows(fireworksDemo),
   palette: shows(paletteDemo),
   "saver-scenes": shows(saverScenes),
@@ -200,6 +199,7 @@ export const DEMOS = {
     return sceneGrid(elevatorScenes(facts), facts);
   }),
   rooms: shows(() => roomGrid(roomCells(towerFacts().cat.facilities))),
+  "title-screen-news": shows(() => titleScreenDemo(true)),
 } satisfies Record<string, Demo>;
 
 export type DemoName = keyof typeof DEMOS;
