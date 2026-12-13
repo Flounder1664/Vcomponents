@@ -176,6 +176,7 @@ export const DEMOS = {
   "elevator-schedule": shows(elevatorScheduleDemo),
   "scenario-list": shows(scenarioListDemo),
   "title-screen": shows(titleScreenDemo),
+  "title-screen-news": shows(() => titleScreenDemo(true)),
   fireworks: shows(fireworksDemo),
   palette: shows(paletteDemo),
   "saver-scenes": shows(saverScenes),

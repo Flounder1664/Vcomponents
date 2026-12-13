@@ -20,6 +20,11 @@
     --poster-top: 44px;
     --poster-h: 300px;
   }
+  /* A news line under the buttons takes a row of its own: the window grows
+     by that row (desk-title-pocket.css sizes the pocket window its own way). */
+  body.desk-title:not(.desk-title-pocket):has(#splash .splash-news) {
+    --title-h: 492px;
+  }
   /* The desk behind the window covers the game underneath it. */
   body.desk-title::before {
     content: "";
@@ -183,6 +188,28 @@
   body.desk-title .splash-btn:focus-visible {
     outline: 1px dotted var(--r-ink);
     outline-offset: -4px;
+  }
+  body.desk-title .splash-news {
+    position: absolute;
+    top: calc(var(--poster-top) + var(--poster-h) + 54px);
+    left: 24px;
+    right: 24px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    color: var(--r-ink);
+    background: none;
+  }
+  body.desk-title .splash-news-link {
+    color: var(--r-title);
+  }
+  body.desk-title .splash-news-link:focus-visible {
+    outline: 1px dotted var(--r-ink);
+    outline-offset: 1px;
+  }
+  body.desk-title .splash-news ~ .splash-attrib {
+    top: calc(var(--poster-top) + var(--poster-h) + 78px);
   }
   body.desk-title .splash-attrib {
     position: absolute;

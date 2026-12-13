@@ -228,6 +228,7 @@
   .splash-brand,
   .splash-actions,
   .splash-premise,
+  .splash-news,
   .splash-attrib {
     position: relative;
     z-index: 3;
@@ -401,6 +402,33 @@
     /* Reads even when it overlaps the bright sun (mobile stacks push it down). */
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
   }
+  /* The news line between the buttons and the small print: a sentence with
+     one link in it, which the game answers on this page. */
+  /* It may cross the skyline or the sun, so it sits on a dark plate. */
+  .splash-news {
+    max-width: 60ch;
+    margin: 18px auto 0;
+    padding: 4px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--splash-cream);
+    background: rgba(13, 13, 16, 0.6);
+    border-radius: 6px;
+  }
+  .splash-news-link {
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--splash-amber);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .splash-news + .splash-attrib {
+    margin-top: 8px;
+  }
   .splash-attrib {
     max-width: 60ch;
     margin: 22px auto 0;
@@ -477,6 +505,7 @@
   .splash-mute:focus-visible,
   .splash-install:focus-visible,
   .splash-sponsor:focus-visible,
+  .splash-news-link:focus-visible,
   .splash-btn:focus-visible {
     outline: 2px solid var(--splash-amber);
     outline-offset: 2px;

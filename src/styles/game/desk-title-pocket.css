@@ -29,6 +29,11 @@
   body.desk-title.desk-title-pocket:has(#splash .splash-actions > .splash-btn:nth-child(4)) {
     --title-btns: 4;
   }
+  /* A news line under the buttons takes two more short lines from the
+     poster. */
+  body.desk-title.desk-title-pocket:has(#splash .splash-news) {
+    --poster-h: max(200px, calc(var(--title-h) - var(--poster-top) - var(--title-rows) * 54px - 132px));
+  }
   /* The poster, the buttons and the credit line are laid out one under the
      other, so a window too short for them scrolls to the last one. */
   body.desk-title-pocket #splash {
@@ -98,10 +103,18 @@
     min-height: 44px;
     font-size: 15px;
   }
+  body.desk-title-pocket .splash-news {
+    position: static;
+    margin-top: 12px;
+    font-size: 13px;
+  }
   body.desk-title-pocket .splash-attrib {
     position: static;
     margin-top: 12px;
     font-size: 11px;
+  }
+  body.desk-title-pocket .splash-news ~ .splash-attrib {
+    margin-top: 6px;
   }
   body.desk-title-pocket .splash-version {
     position: static;
@@ -165,6 +178,10 @@
       --poster-h: max(120px, calc(var(--title-h) - var(--poster-top) - 38px));
       /* The buttons share the panel's height, 34 to 44 px each. */
       --btn-h: clamp(34px, calc((var(--title-h) - var(--poster-top) - 26px) / var(--title-btns) - 6px), 44px);
+    }
+    /* A news line takes one more short line under the poster. */
+    body.desk-title.desk-title-pocket:has(#splash .splash-news) {
+      --poster-h: max(120px, calc(var(--title-h) - var(--poster-top) - 54px));
     }
     body.desk-title-pocket #splash {
       padding: calc(var(--poster-top) + 8px) calc(var(--panel-w) + 10px) 4px 10px;
@@ -230,9 +247,16 @@
       padding: 2px 8px;
       font-size: 14px;
     }
+    body.desk-title-pocket .splash-news {
+      margin-top: 6px;
+      font-size: 11px;
+    }
     body.desk-title-pocket .splash-attrib {
       margin-top: 6px;
       font-size: 10px;
+    }
+    body.desk-title-pocket .splash-news ~ .splash-attrib {
+      margin-top: 2px;
     }
     body.desk-title-pocket .splash-version {
       position: absolute;
