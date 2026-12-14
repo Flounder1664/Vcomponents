@@ -588,7 +588,8 @@ the buttons, windows, wells, icons, the sound board, the sample menu bar
 closed and with each menu open, each message box, the alert cards and update
 boxes, the Appearance dialog, the Open window and its focus rings, the title
 screen on its own and on the desk, the Information bar, the Tools window, the
-Map window, the Control Panel and the Screen Saver dialog, mostly in every
+Map window, the Control Panel, the Screen Saver dialog and the Settings
+dialog, mostly in every
 color scheme; the desk with its Start menu, its window menu, the Help window
 and a maximized and a minimized window in every color scheme; the pocket
 desk on an upright phone in every color scheme and held sideways, clear of a

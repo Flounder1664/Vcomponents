@@ -46,6 +46,7 @@ export const sidebar = [
       { label: "Elevator schedule", link: "/controls/elevator-schedule/" },
       { label: "Scenario lists", link: "/controls/scenario-list/" },
       { label: "Icons", link: "/controls/icons/" },
+      { label: "Settings", link: "/controls/settings/" },
     ],
   },
   {
