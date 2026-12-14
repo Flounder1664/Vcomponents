@@ -33,6 +33,7 @@ import { alertCards } from "./alertCards.js";
 import { appearanceDemo } from "./appearance.js";
 import { fileDialogDemo } from "./fileDialog.js";
 import { scenarioListDemo } from "./scenarioList.js";
+import { settingsDialogDemo } from "./settingsDialog.js";
 import { titleScreenDemo } from "./titleScreen.js";
 import { controlPanelDemo } from "./controlPanel.js";
 import { fireworksDemo } from "./fireworks.js";
@@ -200,6 +201,7 @@ export const DEMOS = {
   }),
   rooms: shows(() => roomGrid(roomCells(towerFacts().cat.facilities))),
   "title-screen-news": shows(() => titleScreenDemo(true)),
+  settings: shows(settingsDialogDemo),
 } satisfies Record<string, Demo>;
 
 export type DemoName = keyof typeof DEMOS;

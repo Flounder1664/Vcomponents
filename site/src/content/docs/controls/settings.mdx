@@ -1,0 +1,14 @@
+---
+title: Settings
+description: The Settings dialog every game shares, and the settings both games in a desktop shell keep as one.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+The Settings dialog (`openSettingsDialog` from `windows/settingsDialog`) is one window for every game: the Music, Ambience and Effects levels, Reduced motion, Steady clock, and in a Modern tower the passers-by and whether floors bridge the gap between rooms. Each switch shows what the game answers, not what was pressed, and a bridging switch the game refuses goes back to its value. A game that always runs an even pace passes the line it shows under the Steady clock switch, which is then on and greyed. A row the game has no value for (`null`) is left out, and the Building heading with it.
+
+The settings themselves are `windows/settingsPrefs` (`loadPrefs`, `savePrefs`, under `vc.prefs`). In a desktop shell that holds more than one game, `windows/sharedSettings` keeps one copy for all of them: it reads the shell's copy as a page opens and sends every change back, so a change in one game reaches the next one opened.
+
+The values here are made up and live only on this page. The second button opens the window as a game with a fixed pace and no Modern rows shows it.
+
+<Demo name="settings" />
