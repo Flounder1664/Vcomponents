@@ -126,6 +126,25 @@ describe("the Settings dialog", () => {
     await vi.waitFor(() => expect(q("#set-auto-bridge").checked).toBe(false));
   });
 
+  it("puts the bridging switch back and passes the fault on when the game refuses it", async () => {
+    const fault = new Error("refused");
+    const c = controls({ toggleAutoBridge: vi.fn(async () => Promise.reject(fault)) });
+    const { q } = open({ autoBridge: true }, c);
+    const kept = process.listeners("unhandledRejection");
+    process.removeAllListeners("unhandledRejection");
+    const passed: unknown[] = [];
+    process.on("unhandledRejection", (reason) => passed.push(reason));
+    try {
+      flip(q("#set-auto-bridge"));
+      expect(q("#set-auto-bridge").checked).toBe(false);
+      await vi.waitFor(() => expect(passed).toEqual([fault]));
+      expect(q("#set-auto-bridge").checked).toBe(true);
+    } finally {
+      process.removeAllListeners("unhandledRejection");
+      for (const l of kept) process.on("unhandledRejection", l);
+    }
+  });
+
   it("puts the game's line above the Close row, which closes the dialog", () => {
     const { dialog, q } = open();
     const version = q<HTMLElement>(".set-version");
