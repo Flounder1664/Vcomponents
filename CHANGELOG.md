@@ -21,6 +21,20 @@ release; it refuses a version with no section (README, "Releasing").
 Entries up to 0.2.2 were written afterward from the history of the pull
 requests that made each version.
 
+## 3.8.0 (2026-12-14)
+
+- **minor**: `windows/settingsDialog` is the Settings dialog, moved here from the web
+  game so every game shows the same one: `openSettingsDialog`, `settingsView`
+  and `settingsTemplate`. A game that always runs an even pace shows the
+  steady clock on and greyed with its own line (`steadyClockFixed`).
+- **minor**: `windows/settingsPrefs` reads and writes the settings the dialog shows
+  (`loadPrefs`, `savePrefs`, `readPrefs`, `reducedMotionActive`) under
+  `SETTINGS_KEY` (`vc.prefs`).
+- **minor**: `windows/sharedSettings` shares the settings, the appearance scheme and the
+  screen saver's choices between the games in one desktop shell, through the
+  shell's `/api/settings` on each game's own host (`SharedSettings`,
+  `SHARED_KEYS`, `APPEARANCE_KEY`, `SAVER_KEY`, `SHELL_SETTINGS_PATH`).
+
 ## 3.7.0 (2026-12-13)
 
 - **minor**: `windows/titleScreen/titleScreen`: `TitleScreenView.news` draws an optional
