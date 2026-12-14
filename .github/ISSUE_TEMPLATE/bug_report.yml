@@ -1,6 +1,7 @@
 name: 🐛 Bug report
 description: A sprite, window, menu, sound or style in @verticopolis/components behaves incorrectly or crashes.
 labels: ["bug", "needs-triage"]
+type: Bug
 body:
   - type: markdown
     attributes:
