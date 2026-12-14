@@ -339,6 +339,20 @@ bundle to one copy of each.
   can import it in Node. `windows/appearance` is the Appearance dialog that
   picks one (`openAppearanceDialog`, or `appearanceView` for a `ModalShell`
   the caller drives); it imports `styles/game/appearance.css`.
+- `windows/settingsDialog` is the Settings dialog every game shares
+  (`openSettingsDialog(shell, state, controls, { about })`): sound levels,
+  reduced motion, the steady clock (shown on and greyed, with the game's own
+  line, where a game always runs it), the passers-by and the tower's bridging
+  (each left out where the tower has none). `windows/settingsPrefs` reads and
+  writes the settings it shows under `vc.prefs`. `windows/sharedSettings`
+  shares those, the appearance scheme (`vc.appearance`) and the screen
+  saver's choices (`vc.screensaver`) between the games in one desktop shell:
+  `SharedSettings.open(localStorage, { inShell })` asks the shell once at
+  `/api/settings` on the game's own host, folds the shell's copy into the
+  page's storage, and sends every later change of those keys back, so the
+  other game opens with it. Pass it as the storage to `loadPrefs`,
+  `savePrefs`, `loadScheme`, `saveScheme`, `loadSaverPrefs` and
+  `saveSaverPrefs`. Outside a shell it is the page's storage alone.
 - `windows/desk/deskManager` runs the 1994 desk's windows for a page:
   `DeskManager` keeps the focus, the stack, the taskbar's entries, the saved
   places and a maximize in step, for window ids the page names.
