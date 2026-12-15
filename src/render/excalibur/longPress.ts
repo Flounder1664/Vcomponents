@@ -8,10 +8,10 @@ import type { PickAt } from "./towerPick";
  * equivalent of a desktop hover), then the release dismisses it. A finger held
  * on empty space past {@link HOLD_EMPTY_MS} and lifted without dragging asks
  * the game to put the tool away (the touch stand-in for a desktop right-click
- * or Escape); a drag after the hold carries on as a normal drag. Split out of towerInputCamera
- * so the pointer file stays focused on gesture routing; the call sites there
- * are one-liners. All state lives on the engine (longPressTimer / longPressFired
- * / downSx / downSy).
+ * or Escape); a drag after the hold carries on as a normal drag. Split out of
+ * towerInputCamera so the pointer file stays focused on gesture routing; the
+ * call sites there are one-liners. All state lives on the engine
+ * (longPressTimer / longPressFired / holdEmptyReady / downSx / downSy).
  */
 
 /** How long a touch must hold still on a facility before it peeks. Long enough
@@ -83,8 +83,9 @@ export function holdPending(engine: TowerEngine): boolean {
   return engine.longPressTimer !== null || engine.holdEmptyReady;
 }
 
-/** On a move, cancel a pending peek or a readied put-away once the finger travels past the tap slop
- *  from where it landed: it is aiming a tool or panning, not holding to read. */
+/** On a move, cancel a pending peek or a readied put-away once the finger
+ *  travels past the tap slop from where it landed: it is aiming a tool or
+ *  panning, not holding still. */
 export function cancelLongPressOnMove(engine: TowerEngine, sx: number, sy: number): void {
   if (engine.longPressTimer === null && !engine.holdEmptyReady) return;
   if (Math.abs(sx - engine.downSx) + Math.abs(sy - engine.downSy) >= LONG_PRESS_SLOP) clearLongPress(engine);
