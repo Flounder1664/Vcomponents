@@ -8,7 +8,7 @@ import { clampCameraY, fitZoom } from "../cameraBounds";
 import { stablePointerId } from "../pinchTracker";
 import { FLOOR, TILE } from "../scale";
 import { crowdCullNext } from "./crowdCull";
-import { armLongPress, cancelLongPressOnMove, finishLongPress } from "./longPress";
+import { armLongPress, cancelLongPressOnMove, finishLongPress, holdPending, takeHoldEmpty } from "./longPress";
 import { cancelPress, endPress, isFirstContact, isUnusedMouseButton, movesWithButtonUp } from "./pressLifecycle";
 import type { TowerEngine } from "./TowerEngine";
 import { lazyPick, worldToCell } from "./towerPick";
@@ -141,9 +141,10 @@ function pointerDown(engine: TowerEngine, ev: ex.PointerEvent): void {
   const { tile, floor } = tf(ev);
   const pick = lazyPick(engine, ev.worldPos);
   if (engine.gesture === "action") engine.onActionDown?.(tile, floor, touch, pick);
-  // A held touch peeks the facility under the finger with any tool armed: the
-  // hold fires only in the pre-movement window no tool's one-finger drag uses,
-  // so the first move past slop hands the gesture back to the tool.
+  // A held touch peeks the facility under the finger with any tool armed, or on
+  // empty space readies putting the tool away: the hold fires only in the
+  // pre-movement window no tool's one-finger drag uses, so the first move past
+  // slop hands the gesture back to the tool.
   armLongPress(engine, tile, floor, pick, touch);
 }
 
@@ -177,11 +178,12 @@ function pointerMove(engine: TowerEngine, ev: ex.PointerEvent): void {
   // move neither pans nor re-drives the tool (that would strand a re-armed ghost
   // or paint tiles with no undo capture open).
   if (engine.longPressFired) return;
-  // While a peek is still PENDING, a within-slop jitter must not drive the tool
-  // (TILE 11 < slop 14, so a jitter can cross a tile and a paint tool would seed
-  // a stray strip). A past-slop move clears the timer first, then drives normally.
+  // While a hold is still PENDING (or a put-away is readied), a within-slop
+  // jitter must not drive the tool (TILE 11 < slop 14, so a jitter can cross a
+  // tile and a paint tool would seed a stray strip). A past-slop move clears the
+  // hold first, then drives normally.
   cancelLongPressOnMove(engine, ev.screenPos.x, ev.screenPos.y);
-  if (engine.longPressTimer !== null) return;
+  if (holdPending(engine)) return;
   const { tile, floor } = tf(ev);
   if (engine.gesture === "pan") {
     const dx = ev.screenPos.x - engine.lastSx;
@@ -208,8 +210,17 @@ function pointerUp(engine: TowerEngine, ev: ex.PointerEvent, how: "release" | "c
   // contact's peek or fire its gesture at the mouse position.
   if (engine.tracker.size > 0 && !engine.tracker.tracks(pid)) return;
   const r = engine.tracker.up(pid);
+  // A still lift after a hold on empty space puts the tool away (a canceled
+  // pointer never does). Spent before finishLongPress, which clears the mark.
+  const putAway = how === "release" && takeHoldEmpty(engine);
   // A release that ends a fired peek dismisses it and swallows the tap/action.
   if (finishLongPress(engine)) return;
+  if (putAway) {
+    // The tool is gone, so its press places nothing: close it as a cancel.
+    if (engine.gesture === "action") engine.onActionCancel?.();
+    engine.gesture = null;
+    return;
+  }
   if (r.pinch === "continues") {
     engine.gesture = null;
     return;

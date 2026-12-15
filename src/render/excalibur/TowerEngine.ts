@@ -127,6 +127,8 @@ export class TowerEngine {
   /** Touch long-press "peek" (a touch hover): fires at the hold knee, onLongPressEnd on release. */
   onLongPress: ((tile: number, floor: number, pick: PickAt) => void) | null = null;
   onLongPressEnd: (() => void) | null = null;
+  /** Touch hold on empty space, lifted without dragging: put the tool away; true if it did (swallows the lift). */
+  onHoldEmpty: (() => boolean) | null = null;
   /** Right-click: inspect whatever is under the cursor, regardless of tool. */
   onSecondary: ((pick: PickAt) => void) | null = null;
   /** Drag/click an in-world extend arrow on the selected elevator (#12).
@@ -152,15 +154,12 @@ export class TowerEngine {
   downTouch = false;
   lastSx = 0;
   lastSy = 0;
-  // Long-press ("peek") state (see ./longPress). downSx/downSy is the press
-  // origin, kept stable while lastSx/lastSy drift with a pan, so the hold's slop
-  // check measures travel from where the finger landed. longPressTimer is the
-  // pending hold; longPressFired latches once a peek fired so the release
-  // dismisses it and swallows the tap/action instead of placing.
+  // Touch hold state (see ./longPress). downSx/downSy: the press origin the slop is measured from.
   downSx = 0;
   downSy = 0;
   longPressTimer: ReturnType<typeof setTimeout> | null = null;
-  longPressFired = false;
+  longPressFired = false; // a peek fired: its release dismisses it and places nothing
+  holdEmptyReady = false; // held still on empty space: a still lift puts the tool away
 
   // Retained scene graph, reconciled by stable id.
   /** Static floor/lobby tiles live in ONE TileMap entity, not per-tile
