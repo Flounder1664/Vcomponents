@@ -157,6 +157,36 @@ describe("settings shared through a desktop shell", () => {
     expect(JSON.parse(later.puts[0][SETTINGS_KEY])).toEqual({ muted: true, musicVolume: 0.2 });
   });
 
+  it("owes a change made while the shell could not be asked at open, and sends it the next time", async () => {
+    const local = memory();
+    const offline = vi.fn<SettingsFetch>(async () => {
+      throw new Error("offline");
+    });
+    const s = await SharedSettings.open(local, { inShell: true, fetcher: offline });
+    s.setItem(APPEARANCE_KEY, "high_contrast");
+    await s.settled();
+
+    const back = shell({ [APPEARANCE_KEY]: "skyline" });
+    const again = await SharedSettings.open(local, { inShell: true, fetcher: back.fetcher });
+    await again.settled();
+    expect(again.getItem(APPEARANCE_KEY)).toBe("high_contrast");
+    expect(back.puts).toEqual([{ [APPEARANCE_KEY]: "high_contrast" }]);
+  });
+
+  it("sends an owed key the shell already holds, so the note clears, and owes nothing for a foreign one", async () => {
+    const local = memory({ [APPEARANCE_KEY]: "skyline", [UNSENT_KEY]: JSON.stringify([APPEARANCE_KEY]) });
+    const same = shell({ [APPEARANCE_KEY]: "skyline" });
+    const s = await SharedSettings.open(local, { inShell: true, fetcher: same.fetcher });
+    await s.settled();
+    expect(same.puts).toEqual([{ [APPEARANCE_KEY]: "skyline" }]);
+    expect(local.map.get(UNSENT_KEY)).toBe("[]");
+
+    const foreign = memory({ [APPEARANCE_KEY]: "skyline", [UNSENT_KEY]: JSON.stringify(["not.shared"]) });
+    const quiet = shell({ [APPEARANCE_KEY]: "skyline" });
+    await (await SharedSettings.open(foreign, { inShell: true, fetcher: quiet.fetcher })).settled();
+    expect(quiet.puts).toEqual([]);
+  });
+
   it("owes nothing once a send is kept, so the shell's copy wins again", async () => {
     const local = memory();
     const refusing = shell({}, 200, 503);
