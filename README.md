@@ -352,7 +352,10 @@ bundle to one copy of each.
   page's storage, and sends every later change of those keys back, so the
   other game opens with it. Pass it as the storage to `loadPrefs`,
   `savePrefs`, `loadScheme`, `saveScheme`, `loadSaverPrefs` and
-  `saveSaverPrefs`. Outside a shell it is the page's storage alone.
+  `saveSaverPrefs`. A change the shell does not keep (any answer but a
+  2xx, or no answer) stays owed under `vc.settings.unsent`: the next open
+  lets the page's value win for that key and sends it again. Outside a shell
+  it is the page's storage alone.
 - `windows/desk/deskManager` runs the 1994 desk's windows for a page:
   `DeskManager` keeps the focus, the stack, the taskbar's entries, the saved
   places and a maximize in step, for window ids the page names.
