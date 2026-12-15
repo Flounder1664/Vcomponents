@@ -11,3 +11,5 @@ package: minor
 - The game stylesheet turns off the iOS text-selection loupe, press-and-hold
   callout, tap flash and double-tap zoom on the page, and keeps text fields
   selectable.
+- A `prepare` script builds `lib/` when npm installs the package from a git
+  commit, so a game can depend on a fork's commit before a release.

@@ -638,6 +638,11 @@ request changes what the package ships (the paths are in
 [`.changes/README.md`](.changes/README.md)), and refuses a feature pull
 request that changes the version or the changelog's version sections.
 
+A game can also install the package straight from a GitHub commit
+(`"@verticopolis/components": "github:<owner>/<repo>#<commit>"`): the
+`prepare` script builds `lib/` when npm installs it from git, the way
+`prepack` does for `npm pack`.
+
 **Cut release** (`.github/workflows/cut-release.yml`) opens the release PR,
 as in the game's repository: run it from the Actions tab on `main`. It runs
 `scripts/cut-release.ts`, which takes the highest level among the change
