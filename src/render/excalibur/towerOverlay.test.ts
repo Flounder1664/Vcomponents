@@ -265,6 +265,23 @@ describe("preview and selection painters", () => {
     expect(s.log).toContain(`fillRect:${JSON.stringify([cx - tabW / 2, bottom + 3, tabW, 11])}`);
   });
 
+  it("after a touch press the extend hit-rects grow to 44 px, reaching away from the shaft", () => {
+    const e = eng({ selectedId: 7, downTouch: true });
+    e.sim.tower.getUnit = () => undefined;
+    e.sim.tower.getTransport = () => ({ kind: "elevatorStandard", x: 100, width: 4, top: 20, bottom: 4 });
+    drawOverlay(e, spyCtx().ctx);
+    // Same shaft as above. The near edge stays where the mouse rect's is, so the
+    // larger target never covers the shaft a tap would select.
+    const cx = 100 + (4 * TILE) / 2;
+    const top = 300 - 20;
+    const bottom = top + 17 * FLOOR;
+    const upNear = top - 11 - 3 - 4 + 19;
+    expect(e.arrowHit).toEqual({
+      up: { x: cx - 22, y: upNear - 44, w: 44, h: 44 },
+      down: { x: cx - 22, y: bottom + 3 - 4, w: 44, h: 44 },
+    });
+  });
+
   it("selecting a non-elevator shaft outlines it but grows no arrows", () => {
     const s = spyCtx();
     const e = eng({ selectedId: 9 });

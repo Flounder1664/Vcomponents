@@ -409,6 +409,21 @@ function drawSelection(engine: TowerEngine, ctx: CanvasRenderingContext2D): void
   if (t) drawTransportSelection(engine, ctx, t);
 }
 
+/** A finger's minimum target (Apple's 44 pt), in screen px. */
+const TOUCH_TARGET = 44;
+
+/** An extend tab's hit rect: the tab padded 4 px. After a touch press it grows
+ *  to a 44 px square that reaches away from the shaft only, so a tap on the
+ *  selected shaft itself never extends it by mistake. */
+function arrowHitRect(tab: ScreenRect, dir: "up" | "down", touch: boolean): ScreenRect {
+  const pad: ScreenRect = { x: tab.x - 4, y: tab.y - 4, w: tab.w + 8, h: tab.h + 8 };
+  if (!touch) return pad;
+  const w = Math.max(pad.w, TOUCH_TARGET);
+  const h = Math.max(pad.h, TOUCH_TARGET);
+  const x = pad.x + pad.w / 2 - w / 2;
+  return dir === "up" ? { x, y: pad.y + pad.h - h, w, h } : { x, y: pad.y, w, h };
+}
+
 /** Outline the selected shaft and, for elevators, draw clickable extend
  *  arrows above the top and below the bottom (as in the original). */
 function drawTransportSelection(engine: TowerEngine, ctx: CanvasRenderingContext2D, t: RenderTransport): void {
@@ -428,8 +443,8 @@ function drawTransportSelection(engine: TowerEngine, ctx: CanvasRenderingContext
   const up: ScreenRect = { x: cx - tabW / 2, y: top - tabH - 3, w: tabW, h: tabH };
   const down: ScreenRect = { x: cx - tabW / 2, y: bottom + 3, w: tabW, h: tabH };
   engine.arrowHit = {
-    up: { x: up.x - 4, y: up.y - 4, w: up.w + 8, h: up.h + 8 },
-    down: { x: down.x - 4, y: down.y - 4, w: down.w + 8, h: down.h + 8 },
+    up: arrowHitRect(up, "up", engine.downTouch),
+    down: arrowHitRect(down, "down", engine.downTouch),
   };
   const drawArrow = (r: ScreenRect, dir: "up" | "down") => {
     ctx.fillStyle = "rgba(20,24,32,0.6)";

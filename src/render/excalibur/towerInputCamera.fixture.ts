@@ -33,6 +33,8 @@ export function inputEng(over: Record<string, unknown> = {}) {
     downSy: 0,
     longPressTimer: null,
     longPressFired: false,
+    holdEmptyReady: false,
+    onHoldEmpty: null,
     arrowDrag: null,
     arrowHit: {},
     selectedId: null,
